@@ -138,7 +138,7 @@ $env:BASE_URL = "https://www.saucedemo.com"
 pytest
 ```
 
-`--base-url` does the same thing.
+Pass `--base-url` to override `BASE_URL` for a single run. When neither is set, the suite uses the default in `pytest.ini`.
 
 When a test fails, Playwright writes a full-page screenshot and `trace.zip` under `test-results/<test-name>/`. Open a trace with:
 

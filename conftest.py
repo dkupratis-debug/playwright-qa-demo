@@ -1,7 +1,6 @@
 """Suite configuration: base URL, browser defaults, and failure artifacts.
 
-The base URL is https://www.saucedemo.com unless ``--base-url`` or the
-``BASE_URL`` environment variable overrides it.
+Use ``--base-url`` when supplied, then ``BASE_URL``, then the configured default.
 
 On failure, pytest-playwright keeps a full-page screenshot and a trace under
 ``test-results/``. Passing tests do not leave those artifacts behind.
@@ -22,11 +21,10 @@ def pytest_configure(config: pytest.Config) -> None:
     (config.rootpath / "reports").mkdir(exist_ok=True)
     (config.rootpath / "test-results").mkdir(exist_ok=True)
 
-    env_url = os.environ.get("BASE_URL")
-    if env_url:
-        config.option.base_url = env_url
-    elif not config.getoption("base_url"):
-        config.option.base_url = config.getini("base_url") or DEFAULT_BASE_URL
+    if not config.getoption("base_url"):
+        config.option.base_url = (
+            os.environ.get("BASE_URL") or config.getini("base_url") or DEFAULT_BASE_URL
+        )
 
     # Plugin defaults are "off". Turn failure artifacts on unless a flag
     # already selected another mode (for example via pytest.ini addopts).
@@ -60,10 +58,11 @@ def _expect_timeout() -> None:
     expect.set_options(timeout=15_000)
 
 
-@pytest.fixture(autouse=True)
-def _page_timeouts(page: Page) -> None:
+@pytest.fixture
+def page(page: Page) -> Page:
     page.set_default_timeout(20_000)
     page.set_default_navigation_timeout(45_000)
+    return page
 
 
 @pytest.fixture
