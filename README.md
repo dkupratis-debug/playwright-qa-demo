@@ -6,6 +6,14 @@ End-to-end tests for a public practice store, written as a portfolio project by 
 
 The suite signs in, shops, and checks out through the page the way a customer would. Page objects keep the locators in one place, and GitHub Actions runs the same tests headless on every pull request and on every push to `main`.
 
+## See a passing run
+
+The verified main-branch run passed all **12 browser tests** in Chromium. It covers happy-path and error cases across sign-in, inventory, the cart, and checkout.
+
+[![GitHub Actions summary showing a successful pytest Chromium job and an HTML report artifact](docs/chromium-ci-run.jpg)](https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004)
+
+[Passing CI run](https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004) · [Checkout tests](https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py) · [CI workflow](https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/.github/workflows/tests.yml)
+
 ## The site under test
 
 [Sauce Demo](https://www.saucedemo.com) (Swag Labs) is a third-party demo storefront published by [Sauce Labs](https://saucelabs.com) for trying out browser automation. This repository is not affiliated with Sauce Labs, and it does not test a site I operate.
@@ -97,17 +105,9 @@ pytest
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m playwright install chromium
-pytest
-```
-
-If activation is blocked, allow scripts for the current process and try again:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 ### Useful options
