@@ -6,6 +6,10 @@ End-to-end tests for a public practice store, written as a portfolio project by 
 
 The suite signs in, shops, and checks out through the page the way a customer would. Page objects keep the locators in one place, and GitHub Actions runs the same tests headless on every pull request and on every push to `main`.
 
+![Headed Chromium run of the checkout smoke test: standard_user signs in, adds the Sauce Labs Onesie, and reaches the thank-you page](docs/checkout-smoke.gif)
+
+The clip is [`test_checkout_completes_with_thank_you`](tests/test_checkout.py), recorded headed in Chromium. Playwright slow-motion was on for this recording so each step stays visible. The suite itself does not add delays.
+
 ## See a passing run
 
 The verified main-branch run passed all **12 browser tests** in Chromium. It covers happy-path and error cases across sign-in, inventory, the cart, and checkout.
@@ -52,12 +56,19 @@ Assertions use Playwright's auto-waiting `expect`. There are no `sleep` calls.
 ## Project layout
 
 ```
+.gitignore               Python gitignore, plus reports/ and test-results/
+LICENSE                  MIT license
+README.md                This file
 conftest.py              Base URL, browser defaults, screenshots and traces on failure
 config.py                Demo usernames, password, and the default base URL
 pytest.ini               Markers, Chromium, HTML report, artifact flags
 ruff.toml                Lint configuration
 requirements.txt         Pinned Python dependencies
+docs/
+  chromium-ci-run.jpg    Screenshot of the linked passing Chromium CI run
+  checkout-smoke.gif     Headed Chromium recording of the checkout smoke test
 pages/
+  __init__.py            Page-object package
   base_page.py           data-test helper and the signed-in header
   login_page.py          LoginPage
   inventory_page.py      InventoryPage
@@ -69,6 +80,7 @@ tests/
   test_inventory.py
   test_cart.py
   test_checkout.py
+  test_configuration.py  Base URL precedence, without a browser
 .github/workflows/tests.yml
 ```
 
@@ -110,6 +122,17 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+Those steps do not activate `.venv`. Bash examples below assume the virtual environment from the bash section is active. On Windows, call the interpreter in `.venv` instead:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_checkout.py
+.\.venv\Scripts\python.exe -m pytest -m smoke
+.\.venv\Scripts\python.exe -m pytest --headed
+$env:BASE_URL = "https://www.saucedemo.com"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m playwright show-trace test-results/<test-name>/trace.zip
+```
+
 ### Useful options
 
 Open the HTML report after a run: `reports/report.html`.
@@ -135,7 +158,7 @@ BASE_URL=https://www.saucedemo.com pytest
 
 ```powershell
 $env:BASE_URL = "https://www.saucedemo.com"
-pytest
+.\.venv\Scripts\python.exe -m pytest
 ```
 
 Pass `--base-url` to override `BASE_URL` for a single run. When neither is set, the suite uses the default in `pytest.ini`.
@@ -144,6 +167,10 @@ When a test fails, Playwright writes a full-page screenshot and `trace.zip` unde
 
 ```bash
 python -m playwright show-trace test-results/<test-name>/trace.zip
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m playwright show-trace test-results/<test-name>/trace.zip
 ```
 
 Passing tests do not keep screenshots or traces.
