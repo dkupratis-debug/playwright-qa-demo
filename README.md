@@ -18,6 +18,8 @@ The verified main-branch run passed all **12 browser tests** in Chromium. It cov
 
 [Passing CI run](https://github.com/dkupratis-debug/playwright-qa-demo/actions/runs/46774249004) · [Checkout tests](https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/tests/test_checkout.py) · [CI workflow](https://github.com/dkupratis-debug/playwright-qa-demo/blob/2bc10331dbb5084d280331838ef5af502be4007a/.github/workflows/tests.yml)
 
+[Follow Dave on GitHub](https://github.com/dkupratis-debug) for Playwright examples that turn checkout failures into repeatable tests.
+
 ## The site under test
 
 [Sauce Demo](https://www.saucedemo.com) (Swag Labs) is a third-party demo storefront published by [Sauce Labs](https://saucelabs.com) for trying out browser automation. This repository is not affiliated with Sauce Labs, and it does not test a site I operate.
