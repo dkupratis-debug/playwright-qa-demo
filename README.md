@@ -1,6 +1,6 @@
 # playwright-qa-demo
 
-[![tests](https://github.com/dkupratis-debug/playwright-qa-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/dkupratis-debug/playwright-qa-demo/actions/workflows/tests.yml)
+[![tests](https://github.com/dkupratis-debug/playwright-qa-demo/actions/workflows/tests.yml/badge.svg)](https://github.com/dkupratis-debug/playwright-qa-demo/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 End-to-end tests for a public practice store, written as a portfolio project by Dave Kupratis, a support/QA engineer.
 
